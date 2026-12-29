@@ -4076,6 +4076,17 @@
   try { renderPricing(); } catch (e) {}
   try { drawChart(); } catch (e) {}
   try { renderSim(); } catch (e) {}
+
+  // Preserve incoming TikTok / YouTube / X attribution (?src=tt_en_op01) into Telegram bot CTAs
+  try {
+    const incomingSrc = new URLSearchParams(window.location.search).get('src');
+    if (incomingSrc && /^[a-zA-Z0-9_-]{2,40}$/.test(incomingSrc)) {
+      const cleanSrc = incomingSrc.startsWith('src_') ? incomingSrc : 'src_' + incomingSrc;
+      document.querySelectorAll('a[href*="OperatorTradingBot"]').forEach((a) => {
+        a.href = `https://t.me/OperatorTradingBot?start=${cleanSrc}`;
+      });
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
