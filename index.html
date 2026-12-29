@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traders Automatic — Infraestructura de Trading para PocketOption (-60% Lanzamiento)</title>
+  <meta name="description" content="Sistema operativo modular para IBs, canales VIP y educadores de PocketOption / Pocket Partners: verificación S2S, CRM Topics, pipeline YouTube/Shorts y dashboard en vivo. 60% OFF de lanzamiento." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b10;
+      --bg-elev: #0f141c;
+      --bg-subtle: #0c1118;
+      --surface: #141b26;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f7fb;
+      --text-muted: #98a5b8;
+      --text-faint: #6b788b;
+      --accent: #2f8fff;
+      --accent-soft: rgba(47, 143, 255, 0.13);
+      --accent-ink: #ffffff;
+      --ok: #18b97a;
+      --ok-soft: rgba(24, 185, 122, 0.13);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --nav-bg: rgba(8, 11, 16, 0.82);
+      --shadow-lg: 0 32px 72px rgba(0, 0, 0, 0.56), 0 6px 20px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.32);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1200px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elev: #ffffff;
+      --bg-subtle: #edf1f6;
+      --surface: #f0f4f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0d1526;
+      --text-muted: #4b5668;
+      --text-faint: #6c798d;
+      --accent: #146ef5;
+      --accent-soft: rgba(20, 110, 245, 0.09);
+      --ok: #0d9460;
+      --ok-soft: rgba(13, 148, 96, 0.10);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.11);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --nav-bg: rgba(245, 247, 251, 0.86);
+      --shadow-lg: 0 28px 60px rgba(15, 23, 42, 0.11), 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 26px rgba(15, 23, 42, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(960px 480px at 88% -4%, rgba(47, 143, 255, 0.13), transparent 62%),
+        radial-gradient(760px 420px at 8% 3%, rgba(24, 185, 122, 0.09), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(960px 420px at 88% -4%, rgba(20, 110, 245, 0.07), transparent 62%),
+        radial-gradient(720px 380px at 8% 3%, rgba(13, 148, 96, 0.06), transparent 60%),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img, video { display: block; max-width: 100%; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Top Promo Ribbon */
+    .promo-bar {
+      background: linear-gradient(90deg, #0d3a2c 0%, #0f294a 52%, #0d3a2c 100%);
+      border-bottom: 1px solid rgba(24, 185, 122, 0.35);
+      color: #f4f7fb;
+      font-size: 12.5px;
+      padding: 8px 16px;
+    }
+    .promo-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+      text-align: center;
+    }
+    .promo-tag {
+      background: #18b97a;
+      color: #052216;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .promo-timer {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #7ee7be;
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .promo-link {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #93c5fd;
+    }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      transition: transform 150ms ease, opacity 150ms ease, background 150ms ease, border-color 150ms ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ok);
+      color: #052216;
+      box-shadow: 0 10px 24px rgba(24, 185, 122, 0.24);
+    }
+    .btn-primary:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-blue {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(47, 143, 255, 0.24);
+    }
+    .btn-blue:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface); transform: translateY(-1px); }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('media/hero-trading.jpg');
+      background-size: cover;
+      background-position: right center;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .hero-bg { opacity: 0.08; }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--bg) 28%, rgba(8, 11, 16, 0.65) 68%, var(--bg) 100%);
+      pointer-events: none;
+    }
+    html[data-theme="light"] .hero-scrim {
+      background: linear-gradient(90deg, var(--bg) 32%, rgba(245, 247, 251, 0.72) 72%, var(--bg) 100%);
+    }
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding: 64px 0 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(0, 1.12fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok);
+      margin: 0 0 14px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .hero-offer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 24px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid rgba(24, 185, 122, 0.34);
+      max-width: 520px;
+      font-size: 13px;
+    }
+    .off-badge {
+      background: var(--ok);
+      color: #052216;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; }
+    .trust-item svg { color: var(--ok); flex-shrink: 0; }
+
+    /* Interactive Trading Stage */
+    .stage {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .window-dots { display: flex; gap: 6px; flex-shrink: 0; }
+    .window-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
+    .stage-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .stage-tabs::-webkit-scrollbar { display: none; }
+    .stage-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .stage-tab.active { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+    .stage-body { padding: 16px; min-height: 368px; display: flex; flex-direction: column; gap: 14px; }
+    .stage-panel { display: none; flex-direction: column; gap: 13px; animation: fadeIn 180ms ease; }
+    .stage-panel.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .kpi { padding: 11px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .kpi-label { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 17px; font-weight: 700; margin-top: 3px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11px; color: var(--ok); margin-top: 2px; }
+    .chart-box { padding: 12px 12px 8px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+    .feed-list { display: flex; flex-direction: column; gap: 7px; }
+    .feed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+
+    /* CRM mock */
+    .crm-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 11px; flex: 1; }
+    .topic-col { display: flex; flex-direction: column; gap: 7px; }
+    .topic-item { width: 100%; text-align: left; padding: 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text); font-size: 12px; }
+    .topic-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .topic-item small { display: block; color: var(--text-muted); margin-top: 2px; font-size: 11px; }
+    .thread-box { border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle); padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+    .msg { padding: 8px 11px; border-radius: 9px; max-width: 92%; line-height: 1.45; }
+    .msg-in { background: var(--surface); align-self: flex-start; border: 1px solid var(--border); }
+    .msg-out { background: var(--accent-soft); align-self: flex-end; border: 1px solid rgba(47, 143, 255, 0.25); }
+    .msg-note { background: var(--warn-soft); color: var(--warn); font-size: 11.5px; align-self: stretch; }
+
+    /* Market-Ops Ticker */
+    .ticker {
+      overflow: hidden;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 0;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 34px;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .tick-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .tick-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .tick-dot.b { background: var(--accent); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Sections */
+    section.block { padding: 74px 0; border-top: 1px solid var(--border); }
+    section.block.first { border-top: 0; }
+    .sec-head { max-width: 720px; margin-bottom: 40px; }
+    .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 9px; }
+    .sec-head h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.034em; line-height: 1.1; }
+    .sec-head p { margin: 0; font-size: 15.5px; color: var(--text-muted); }
+
+    /* Video Cinema Showcase */
+    .video-shell {
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .video-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .video-frame {
+      position: relative;
+      background: #05070a;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #05070a;
+    }
+    .video-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .chapter-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chapter {
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Visual Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .gal-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .gal-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .gal-img-btn {
+      border: 0;
+      padding: 0;
+      background: #05070a;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .gal-img-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 240ms ease; }
+    .gal-card:hover .gal-img-btn img { transform: scale(1.03); }
+    .gal-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .gal-body h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .gal-body p { margin: 0; font-size: 13.5px; color: var(--text-muted); flex: 1; }
+    .gal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    /* Compare */
+    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .cmp-col { padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-elev); }
+    .cmp-col.after {
+      border-color: rgba(24, 185, 122, 0.34);
+      background: linear-gradient(180deg, rgba(24, 185, 122, 0.05), transparent 55%), var(--bg-elev);
+    }
+    .cmp-col h3 { margin: 0 0 18px; font-size: 17px; font-weight: 700; }
+    .cmp-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 13px; font-size: 14px; color: var(--text-muted); }
+    .cmp-list li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+    .cmp-list svg { margin-top: 3px; flex-shrink: 0; }
+
+    /* Modules */
+    .mod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .mod-item {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .mod-item:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .mod-item.wide { grid-column: span 2; flex-direction: row; align-items: center; }
+    .mod-code { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; display: inline-block; }
+    .mod-item h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .mod-item p { margin: 0; font-size: 14px; color: var(--text-muted); max-width: 650px; }
+    .mod-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .mod-item.wide .mod-meta { border-top: 0; padding-top: 0; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+    .price-inline { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--font-mono); }
+    .strike { text-decoration: line-through; color: var(--text-faint); font-size: 12.5px; }
+    .now-price { color: var(--ok); font-weight: 700; font-size: 15px; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .step { padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border); border-top: 2px solid var(--ok); background: var(--bg-elev); }
+    .step-num { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--ok); margin-bottom: 8px; }
+    .step h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; }
+    .step p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+    /* Pricing */
+    .pricing-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .urgency-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--warn-soft);
+      margin-bottom: 26px;
+      font-size: 13.5px;
+    }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .plan {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .plan.featured { border-color: var(--ok); box-shadow: 0 20px 44px rgba(24, 185, 122, 0.12); }
+    .plan-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .plan-sub { font-size: 12.5px; color: var(--text-muted); }
+    .plan-old { font-family: var(--font-mono); font-size: 13.5px; text-decoration: line-through; color: var(--text-faint); }
+    .plan-price { font-family: var(--font-mono); font-size: 29px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.1; }
+    .plan-save { font-size: 12px; font-weight: 700; color: var(--ok); }
+    .plan ul { list-style: none; padding: 0; margin: 6px 0 10px; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--text-muted); flex: 1; }
+    .plan li { display: flex; gap: 8px; align-items: flex-start; }
+    .plan li svg { color: var(--ok); margin-top: 3px; flex-shrink: 0; }
+
+    /* Configurator */
+    .cfg {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 22px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      box-shadow: var(--shadow-md);
+    }
+    .cfg-chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0 18px; }
+    .cfg-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .cfg-chip.on { border-color: var(--ok); background: var(--ok-soft); color: var(--text); }
+    .cfg-input { width: 100%; height: 42px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text); padding: 0 12px; font-size: 14px; font-family: inherit; }
+    .cfg-input:focus { outline: none; border-color: var(--accent); }
+    .quote-box { border-radius: 12px; border: 1px solid var(--border); background: var(--bg-subtle); padding: 20px; display: flex; flex-direction: column; gap: 11px; }
+    .quote-pre { margin: 0; padding: 11px; border-radius: 8px; background: var(--bg-elev); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); white-space: pre-wrap; word-break: break-word; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 840px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); overflow: hidden; }
+    .faq-q { width: 100%; background: transparent; border: 0; color: var(--text); padding: 18px 20px; text-align: left; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-plus { transition: transform 160ms ease; font-size: 20px; color: var(--text-muted); line-height: 1; }
+
+    /* CTA Banner */
+    .cta-banner {
+      padding: 46px 36px;
+      border-radius: 22px;
+      border: 1px solid rgba(24, 185, 122, 0.36);
+      background:
+        radial-gradient(560px 280px at 88% 50%, rgba(24, 185, 122, 0.16), transparent 72%),
+        var(--bg-elev);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .cta-banner h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 2.8vw, 2.15rem); letter-spacing: -0.03em; }
+    .cta-banner p { margin: 0; color: var(--text-muted); font-size: 15px; max-width: 580px; }
+
+    footer { padding: 36px 0 48px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-faint); }
+    .foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 7, 11, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(1100px, 95vw); max-height: 85vh; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); box-shadow: var(--shadow-lg); }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15,20,28,0.85);
+      color: #fff;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding: 44px 0; gap: 32px; }
+      .gallery-grid, .mod-grid, .plan-grid, .steps, .compare, .cfg { grid-template-columns: 1fr; }
+      .mod-item.wide { grid-column: auto; flex-direction: column; align-items: stretch; }
+      .mod-item.wide .mod-meta { align-items: flex-start; flex-direction: row; border-top: 1px solid var(--border); padding-top: 14px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .kpi-strip { grid-template-columns: 1fr 1fr; }
+      .crm-grid { grid-template-columns: 1fr; }
+      .trust-row { grid-template-columns: 1fr; }
+      .cta-banner { padding: 30px 20px; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Launch Promo Bar -->
+  <div class="promo-bar">
+    <div class="promo-inner">
+      <span class="promo-tag">60% OFF</span>
+      <span data-i18n="promoText">Precio especial de lanzamiento · Solo 5 cupos de implementación con soporte 1:1</span>
+      <span class="promo-timer" id="promo-countdown">--d --h --m --s</span>
+      <a href="#planes" class="promo-link" data-i18n="promoCta">Ver precios -60%</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17l5-5 4 3 7-8" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="7" r="2.2" fill="var(--ok)"/>
+          </svg>
+        </span>
+        <span>Traders Automatic</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#demo-video" data-i18n="navVideo">Demo</a>
+        <a href="#galeria" data-i18n="navGallery">Capturas</a>
+        <a href="#modulos" data-i18n="navMods">Módulos</a>
+        <a href="#planes" data-i18n="navPlans">Precios -60%</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="seg" role="group" aria-label="Idioma">
+          <button type="button" id="lang-es" class="active">ES</button>
+          <button type="button" id="lang-en">EN</button>
+        </div>
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="Cambiar tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"></path>
+          </svg>
+        </button>
+        <a href="https://t.me/Automatictraders_bot?start=src_web_nav_60" target="_blank" rel="noopener" class="btn btn-primary btn-sm hide-xs" data-i18n="navCta">Reservar -60%</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div id="top" class="hero-wrap">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <section class="container hero">
+      <div>
+        <p class="eyebrow" data-i18n="heroEyebrow">Mesa operativa · PocketOption &amp; Pocket Partners</p>
+        <h1 data-i18n="heroH1">Escala tu canal VIP de trading sin capturas, fugas ni trabajo manual.</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          La infraestructura completa para IBs, salas de análisis y educadores de PocketOption: postbacks S2S en tiempo real, accesos VIP de un solo uso, despacho programado de tus sesiones, CRM con Topics, pipeline YouTube/Shorts y dashboard estilo terminal.
+        </p>
+
+        <div class="hero-offer">
+          <span class="off-badge">-60%</span>
+          <span data-i18n="heroOffer"><strong>Edición lanzamiento:</strong> Starter desde <span class="mono" style="text-decoration:line-through;color:var(--text-faint)">$500</span> <strong class="mono" style="color:var(--ok)">$200 USD</strong> · Full Stack desde <span class="mono" style="text-decoration:line-through;color:var(--text-faint)">$1,970</span> <strong class="mono" style="color:var(--ok)">$788 USD</strong></span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#demo-video" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span data-i18n="heroBtn1">Ver demo real ahora</span>
+          </a>
+          <a href="https://t.me/Automatictraders_bot?start=src_web_hero_60" target="_blank" rel="noopener" class="btn btn-blue" data-i18n="heroBtn2">Apartar cupo -60% en Telegram</a>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust1">FTDs y redepósitos verificados por S2S</span></div>
+          <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Solo canal VIP o comunidad + VIP</span></div>
+          <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">Servidor, bot y BD /data 100% tuyos</span></div>
+          <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust4">Pago protegido 50% inicio · 50% entrega</span></div>
+        </div>
+      </div>
+
+      <!-- Interactive Terminal Stage -->
+      <div class="stage" aria-label="Vista interactiva del sistema">
+        <div class="stage-top">
+          <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="stage-tabs" role="tablist">
+            <button type="button" class="stage-tab active" data-tab="terminal" data-i18n="tabTerm">Terminal S2S</button>
+            <button type="button" class="stage-tab" data-tab="vip" data-i18n="tabVip">Canal VIP</button>
+            <button type="button" class="stage-tab" data-tab="crm" data-i18n="tabCrm">CRM Topics</button>
+            <button type="button" class="stage-tab" data-tab="yt" data-i18n="tabYt">YouTube → TG</button>
+          </div>
+        </div>
+
+        <div class="stage-body">
+          <div class="stage-panel active" id="panel-terminal">
+            <div class="kpi-strip">
+              <div class="kpi"><div class="kpi-label" data-i18n="kpi1L">Postbacks</div><div class="kpi-val mono">reg · ftd</div><div class="kpi-sub" data-i18n="kpi1S">Sin duplicados</div></div>
+              <div class="kpi"><div class="kpi-label" data-i18n="kpi2L">Link VIP</div><div class="kpi-val mono">1-use</div><div class="kpi-sub" data-i18n="kpi2S">Expira en 24h</div></div>
+              <div class="kpi"><div class="kpi-label" data-i18n="kpi3L">Persistencia</div><div class="kpi-val mono">/data</div><div class="kpi-sub" data-i18n="kpi3S">SQLite RO web</div></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-head">
+                <span style="font-weight:600" data-i18n="chartTitle">Flujo de conversiones · Pocket Partners (demo)</span>
+                <div class="seg">
+                  <button type="button" id="chart-candles" class="active" data-i18n="chartCandles">Velas</button>
+                  <button type="button" id="chart-area" data-i18n="chartArea">Área</button>
+                </div>
+              </div>
+              <svg id="demo-svg" viewBox="0 0 460 112" width="100%" height="112" role="img" aria-label="Gráfico de velas demostrativo"></svg>
+            </div>
+            <div class="feed-list">
+              <div class="feed-row"><span class="mono">trader_84912 · src_yt_vid04</span><span class="pill pill-blue">event=reg</span></div>
+              <div class="feed-row"><span class="mono">trader_84912 · VIP invite issued</span><span class="pill pill-ok">event=ftd</span></div>
+              <div class="feed-row"><span class="mono">trader_84912 · re-deposit #2</span><span class="pill pill-ok">event=dep</span></div>
+              <div class="feed-row"><span class="mono">trader_71034 · pending FTD</span><span class="pill pill-warn">follow-up 24h</span></div>
+            </div>
+          </div>
+
+          <div class="stage-panel" id="panel-vip">
+            <div class="feed-row">
+              <div><div style="font-weight:600" data-i18n="vipCard1T">Flujo directo a Canal VIP (sin grupo público)</div><div style="font-size:12px;color:var(--text-muted)" data-i18n="vipCard1S">Conecta tráfico de TikTok, Ads o YouTube directo a tu canal privado</div></div>
+              <span class="pill pill-ok">LIVE</span>
+            </div>
+            <div class="thread-box">
+              <div class="msg msg-in" data-i18n="vipMsg1">📊 <strong>Sesión en vivo · 19:00 VET (OTC / Estructura)</strong><br/>Repasamos niveles, liquidez y gestión de riesgo en PocketOption. Máximo 3 entradas con criterio.</div>
+              <div class="msg msg-out" data-i18n="vipMsg2">✅ FTD confirmado por Pocket Partners S2S. Aquí tienes tu enlace único al canal VIP (expira en 24h).</div>
+              <div class="msg msg-note" data-i18n="vipNote">Control total del trader: tú decides cada análisis, horario y aviso. El bot formatea, programa y mantiene el VIP limpio.</div>
+            </div>
+            <div class="feed-list">
+              <div class="feed-row"><span data-i18n="vipR1">Programación exacta por zona horaria</span><span class="mono" style="color:var(--ok)">/programar</span></div>
+              <div class="feed-row"><span data-i18n="vipR2">Revisión, edición y cola persistente</span><span class="mono" style="color:var(--accent)">/cola</span></div>
+            </div>
+          </div>
+
+          <div class="stage-panel" id="panel-crm">
+            <div class="crm-grid">
+              <div class="topic-col">
+                <button type="button" class="topic-item active" data-topic="1"><strong>Lead #104</strong><small>src_yt_vid04 · FTD ✓</small></button>
+                <button type="button" class="topic-item" data-topic="2"><strong>Lead #098</strong><small>src_tiktok · reg (24h)</small></button>
+                <button type="button" class="topic-item" data-topic="3"><strong>Lead #091</strong><small>src_organic · manual</small></button>
+              </div>
+              <div class="thread-box" id="crm-thread"></div>
+            </div>
+          </div>
+
+          <div class="stage-panel" id="panel-yt">
+            <div class="feed-list">
+              <div class="feed-row"><div><div style="font-weight:600" data-i18n="yt1T">Video largo detectado (API v3 + RSS)</div><div style="font-size:12px;color:var(--text-muted)" data-i18n="yt1S">Comentario educativo automático + alerta para fijar</div></div><span class="pill pill-ok">LONG</span></div>
+              <div class="feed-row"><div><div style="font-weight:600" data-i18n="yt2T">Short vertical detectado</div><div style="font-size:12px;color:var(--text-muted)" data-i18n="yt2S">Bloquea promo invasiva + alerta de "Video relacionado"</div></div><span class="pill pill-blue">SHORT</span></div>
+              <div class="feed-row"><div><div style="font-weight:600" data-i18n="yt3T">Cola inteligente 48h (canal público)</div><div style="font-size:12px;color:var(--text-muted)" data-i18n="yt3S">Cuota visual diaria + botones rotativos YouTube / PocketOption</div></div><span class="pill pill-warn">48H QUEUE</span></div>
+              <div class="feed-row"><div><div style="font-weight:600" data-i18n="yt4T">Publicación VIP sin botones</div><div style="font-size:12px;color:var(--text-muted)" data-i18n="yt4S">Avisos y estrategias entregados limpios en horario</div></div><span class="pill pill-ok">CLEAN VIP</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Trading Ops Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="tick-item"><span class="tick-dot"></span>POCKET PARTNERS S2S · REG / FTD / DEP / WD</span>
+      <span class="tick-item"><span class="tick-dot b"></span>TRADER ID · VERIFICACIÓN SIN CAPTURAS</span>
+      <span class="tick-item"><span class="tick-dot"></span>CANAL VIP · ENLACES ÚNICOS 24H</span>
+      <span class="tick-item"><span class="tick-dot b"></span>YOUTUBE + SHORTS · API V3 + RSS</span>
+      <span class="tick-item"><span class="tick-dot"></span>CRM TOPICS · 1 LEAD = 1 HILO</span>
+      <span class="tick-item"><span class="tick-dot b"></span>AUTOPUBLISHER · COLA 48H + CUOTAS</span>
+      <span class="tick-item"><span class="tick-dot"></span>DASHBOARD · TERMINAL POCKETOPTION RO</span>
+      <span class="tick-item"><span class="tick-dot b"></span>LANZAMIENTO · -60% OFF (CUPOS LIMITADOS)</span>
+      <span class="tick-item"><span class="tick-dot"></span>POCKET PARTNERS S2S · REG / FTD / DEP / WD</span>
+      <span class="tick-item"><span class="tick-dot b"></span>TRADER ID · VERIFICACIÓN SIN CAPTURAS</span>
+      <span class="tick-item"><span class="tick-dot"></span>CANAL VIP · ENLACES ÚNICOS 24H</span>
+      <span class="tick-item"><span class="tick-dot b"></span>YOUTUBE + SHORTS · API V3 + RSS</span>
+      <span class="tick-item"><span class="tick-dot"></span>CRM TOPICS · 1 LEAD = 1 HILO</span>
+      <span class="tick-item"><span class="tick-dot b"></span>AUTOPUBLISHER · COLA 48H + CUOTAS</span>
+      <span class="tick-item"><span class="tick-dot"></span>DASHBOARD · TERMINAL POCKETOPTION RO</span>
+      <span class="tick-item"><span class="tick-dot b"></span>LANZAMIENTO · -60% OFF (CUPOS LIMITADOS)</span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Real Demo Video Section -->
+    <section id="demo-video" class="block first">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="vidK">Demo real en video</div>
+        <h2 data-i18n="vidH2">Míralo corriendo por dentro antes de pagar un solo dólar.</h2>
+        <p data-i18n="vidSub">Video comercial real en español e inglés mostrando cómo el sistema conecta contenido, verificación S2S, canal VIP, CRM con Topics y métricas.</p>
+      </div>
+
+      <div class="video-shell">
+        <div class="video-bar">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pill pill-ok">LIVE DEMO</span>
+            <strong style="font-size:13.5px" id="vid-label">Demo Comercial — Español</strong>
+          </div>
+          <div class="seg" role="group" aria-label="Idioma del video">
+            <button type="button" id="vid-es" class="active">🇪🇸 Español</button>
+            <button type="button" id="vid-en">🇺🇸 English</button>
+          </div>
+        </div>
+        <div class="video-frame">
+          <video id="demo-player" controls playsinline preload="metadata" poster="media/hero-trading.jpg">
+            <source src="media/demo-es.mp4" type="video/mp4" />
+            Tu navegador no soporta video HTML5.
+          </video>
+        </div>
+        <div class="video-foot">
+          <div class="chapter-list">
+            <span class="chapter" data-i18n="ch1">Embudo S2S Pocket Partners</span>
+            <span class="chapter" data-i18n="ch2">Canal VIP &amp; Sesiones</span>
+            <span class="chapter" data-i18n="ch3">CRM Topics &amp; Atribución</span>
+            <span class="chapter" data-i18n="ch4">YouTube → TG + Dashboard</span>
+          </div>
+          <a href="https://t.me/Automatictraders_bot?start=src_web_video_60" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="vidCta">Quiero mi instalación -60%</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Product Gallery -->
+    <section id="galeria" class="block">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="galK">Ecosistema visual</div>
+        <h2 data-i18n="galH2">Tres motores integrados, una sola mesa de control para tu operación.</h2>
+        <p data-i18n="galSub">Haz clic en cualquier imagen para verla en pantalla completa o añade ese bloque directo a tu estimado con 60% de descuento.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gal-card">
+          <button type="button" class="gal-img-btn" data-zoom="media/cover-s2s.jpg" aria-label="Ampliar vista Telegram VIP + S2S">
+            <img src="media/cover-s2s.jpg" alt="Telegram VIP Bot con S2S Postbacks y Dashboard en vivo" loading="lazy" />
+          </button>
+          <div class="gal-body">
+            <span class="mod-code" style="margin:0">MÓDULOS A + B + E</span>
+            <h3 data-i18n="g1T">Embudo VIP + S2S + Dashboard</h3>
+            <p data-i18n="g1P">Valida registros, FTDs, redepósitos y retiros de Pocket Partners sin capturas y entrega accesos únicos.</p>
+            <div class="gal-foot">
+              <span class="mono" style="font-size:12px;color:var(--ok);font-weight:700">-60% OFF</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="growth" data-i18n="galBtn">Ver paquete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gal-card">
+          <button type="button" class="gal-img-btn" data-zoom="media/cover-youtube.jpg" aria-label="Ampliar vista YouTube to Telegram">
+            <img src="media/cover-youtube.jpg" alt="Pipeline automatizado de YouTube y Shorts hacia Telegram" loading="lazy" />
+          </button>
+          <div class="gal-body">
+            <span class="mod-code" style="margin:0">MÓDULO D</span>
+            <h3 data-i18n="g2T">YouTube / Shorts → Telegram</h3>
+            <p data-i18n="g2P">Sincronización API v3 + RSS, detección largo vs. Short, comentarios educativos automáticos y cola de 48h.</p>
+            <div class="gal-foot">
+              <span class="mono" style="font-size:12px;color:var(--ok);font-weight:700">-60% OFF</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="full" data-i18n="galBtn">Ver paquete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gal-card">
+          <button type="button" class="gal-img-btn" data-zoom="media/cover-crm.jpg" aria-label="Ampliar vista Telegram Topics CRM">
+            <img src="media/cover-crm.jpg" alt="CRM de soporte en Telegram con Topics y atribución CSV" loading="lazy" />
+          </button>
+          <div class="gal-body">
+            <span class="mod-code" style="margin:0">MÓDULO C</span>
+            <h3 data-i18n="g3T">CRM Topics &amp; Atribución</h3>
+            <p data-i18n="g3P">1 Topic por trader con ficha fijada, notas internas, modo bot/manual y rastreo de qué video o anuncio convierte.</p>
+            <div class="gal-foot">
+              <span class="mono" style="font-size:12px;color:var(--ok);font-weight:700">-60% OFF</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="growth" data-i18n="galBtn">Ver paquete</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Before / After -->
+    <section id="comparativa" class="block">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="cmpK">Realidad del afiliado</div>
+        <h2 data-i18n="cmpH2">Mientras revisas capturas a mano, otro IB se queda con tus FTDs.</h2>
+        <p data-i18n="cmpSub">Cada minuto de fricción entre un video, el DM y el primer depósito en PocketOption cuesta conversiones reales.</p>
+      </div>
+      <div class="compare">
+        <div class="cmp-col">
+          <h3 data-i18n="beforeT">Operación tradicional</h3>
+          <ul class="cmp-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="b1">Pedir capturas de Trader ID y depósito por chat privado (fácil de falsificar y lento).</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="b2">Enviar un link VIP fijo que se comparte gratis fuera de tu comunidad.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="b3">Perder traders que sí se registraron pero nadie volvió a contactar a las 2h / 24h / 72h.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="b4">Cero visibilidad de qué video de YouTube, Short o anuncio genera depósitos y redepósitos.</span></li>
+          </ul>
+        </div>
+        <div class="cmp-col after">
+          <h3 data-i18n="afterT">Con Traders Automatic</h3>
+          <ul class="cmp-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="a1">Postbacks S2S oficiales de Pocket Partners (reg, FTD, redepósitos y retiros) deduplicados.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="a2">Invitaciones VIP de un solo uso con expiración de 24h y alerta si alguien intenta reusarla.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="a3">Seguimientos inteligentes en horario seguro que se pausan apenas responde un humano.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="a4">Atribución first-touch por fuente, exportación CSV y dashboard oscuro en vivo estilo terminal.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules -->
+    <section id="modulos" class="block">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="modsK">Arquitectura modular (-60%)</div>
+        <h2 data-i18n="modsH2">Arma tu mesa operativa exacta (solo VIP o ecosistema completo).</h2>
+        <p data-i18n="modsSub">Todos los módulos incluyen el 60% de descuento de lanzamiento sobre el precio regular.</p>
+      </div>
+      <div class="mod-grid" id="mod-cards"></div>
+    </section>
+
+    <!-- Process -->
+    <section id="proceso" class="block">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="procK">Implementación</div>
+        <h2 data-i18n="procH2">Instalado y probado en tu propia cuenta en 3 pasos.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><h3 data-i18n="s1T">Mapeo de tu operación</h3><p data-i18n="s1P">Definimos si operas solo canal VIP o comunidad + VIP, idioma(s), horarios de sesión, depósito mínimo y uso de YouTube/Shorts.</p></div>
+        <div class="step"><div class="step-num">02</div><h3 data-i18n="s2T">Despliegue aislado</h3><p data-i18n="s2P">Instalamos todo en tu Railway o VPS con tu bot token, volumen /data persistente y postbacks S2S conectados a tu Pocket Partners.</p></div>
+        <div class="step"><div class="step-num">03</div><h3 data-i18n="s3T">QA en vivo y entrega</h3><p data-i18n="s3P">Validamos contigo reg, FTD, link VIP único, Topics, cola de publicación y dashboard antes del segundo pago.</p></div>
+      </div>
+    </section>
+
+    <!-- Pricing + Configurator -->
+    <section id="planes" class="block">
+      <div class="pricing-top">
+        <div class="sec-head" style="margin-bottom:0">
+          <div class="sec-kicker" data-i18n="planK">Oferta de lanzamiento · -60% OFF</div>
+          <h2 data-i18n="planH2">Precios regulares tachados. Aprovecha el -60% antes del cierre.</h2>
+          <p data-i18n="planSub">Un solo setup sobre infraestructura 100% tuya. Mantenimiento mensual opcional.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Mercado">
+          <button type="button" id="mkt-latam" class="active">LATAM / ES</button>
+          <button type="button" id="mkt-global">Global / EN</button>
+        </div>
+      </div>
+
+      <div class="urgency-strip">
+        <span data-i18n="urgText">⚡ <strong>Cupos limitados a tarifa -60%:</strong> solo <strong>5 instalaciones</strong> este ciclo para garantizar soporte directo 1:1 en cada despliegue.</span>
+        <span class="mono" style="font-weight:700" id="urg-timer">--d --h --m --s</span>
+      </div>
+
+      <div class="plan-grid" id="plan-cards"></div>
+
+      <div class="cfg" id="configurador">
+        <div>
+          <h3 style="margin:0 0 6px;font-size:19px;letter-spacing:-0.02em" data-i18n="cfgT">Configurador a medida (-60% aplicado)</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--text-muted)" data-i18n="cfgSub">Activa los módulos (A–E) que usa tu equipo y mira al instante cuánto ahorras frente al precio regular.</p>
+          <div class="cfg-chips" id="cfg-chips"></div>
+          <label for="lead-name" style="display:block;font-size:12.5px;color:var(--text-muted);margin-bottom:6px" data-i18n="cfgNameL">Tu nombre, @canal de Telegram o YouTube</label>
+          <input id="lead-name" class="cfg-input" type="text" placeholder="Ej. @mi_comunidad_trading" />
+        </div>
+
+        <div class="quote-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span id="q-name" style="font-size:13.5px;font-weight:800">Starter · VIP Directo</span>
+            <span class="pill pill-ok">-60% OFF</span>
+          </div>
+          <div>
+            <div class="plan-old" id="q-old">Regular: $500 – $750 USD</div>
+            <div class="plan-price tabular" id="q-setup">$200 – $300</div>
+            <div class="plan-save tabular" id="q-save">Ahorras hasta $450 USD</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px" id="q-monthly">Mant. opc.: $30 – $44 / mes · 50% / 50%</div>
+          </div>
+          <pre class="quote-pre" id="q-brief"></pre>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" id="copy-btn" class="btn btn-secondary btn-sm" style="flex:1" data-i18n="copyBtn">Copiar solicitud</button>
+            <a href="https://t.me/Automatictraders_bot?start=src_web_calc_60" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1" data-i18n="sendBotBtn">Apartar en bot</a>
+          </div>
+          <div id="copy-ok" style="font-size:12px;color:var(--ok);min-height:16px;text-align:center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <div class="sec-head">
+        <div class="sec-kicker">FAQ</div>
+        <h2 data-i18n="faqH2">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="block" style="padding-bottom:76px">
+      <div class="cta-banner">
+        <div>
+          <span class="off-badge" style="display:inline-block;margin-bottom:10px">-60% LANZAMIENTO</span>
+          <h2 data-i18n="ctaH2">No dejes pasar la tarifa de lanzamiento.</h2>
+          <p data-i18n="ctaP">Abre @Automatictraders_bot ahora, recibe la demo en tu idioma y bloquea tu cupo de implementación antes de que volvamos a tarifa regular.</p>
+        </div>
+        <a href="https://t.me/Automatictraders_bot?start=src_web_footer_60" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ctaBtn">Bloquear cupo -60% en @Automatictraders_bot</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <span data-i18n="footNote">Traders Automatic — Infraestructura de software para educación real de trading y afiliados de PocketOption / Pocket Partners. Cero asesoría financiera, cero promesas de rentabilidad ni bots milagrosos.</span>
+      <span class="mono">@Automatictraders_bot · EN / ES</span>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <button type="button" class="lightbox-close" id="lb-close" aria-label="Cerrar">×</button>
+    <img id="lb-img" src="" alt="" />
+  </div>
+
+  <script>
+    const DISCOUNT = 0.60; // 60% launch discount on existing regular prices
+    const KEEP = 1 - DISCOUNT;
+    // Fixed honest launch window deadline: Jan 5, 2027 23:59:59 America/Caracas (UTC-4)
+    const DEADLINE = new Date('2027-01-05T23:59:59-04:00').getTime();
+
+    const MODS = [
+      {
+        id: 'A', latam: [350, 500], global: [500, 700], mL: [50, 70], mG: [60, 85],
+        es: { title: 'Embudo Directo S2S → VIP', desc: 'Postbacks S2S oficiales de Pocket Partners (reg, FTD, redepósitos y retiros) con deduplicación, validación de Trader ID sin capturas, links VIP únicos y seguimientos 2h / 24h / 72h.', spec: 'FastAPI · S2S · SQLite /data' },
+        en: { title: 'Direct S2S → VIP Funnel', desc: 'Official Pocket Partners S2S postbacks (reg, FTD, re-deposits, withdrawals) with deduplication, zero-screenshot Trader ID checks, single-use VIP links & 2h / 24h / 72h follow-ups.', spec: 'FastAPI · S2S · SQLite /data' }
+      },
+      {
+        id: 'B', latam: [150, 250], global: [220, 350], mL: [25, 40], mG: [30, 45],
+        es: { title: 'Automatización de Canal VIP', desc: 'Bot privado para formatear y programar tus propios avisos, análisis OTC/mercado y horarios de sesión en tu canal VIP (funciona sin grupo público).', spec: 'Cola persistente · TZ configurable' },
+        en: { title: 'VIP Channel Dispatch', desc: 'Private admin bot to format and schedule your own market updates, OTC/live session schedules, and alerts inside your VIP channel (no public group required).', spec: 'Persistent queue · Custom TZ' }
+      },
+      {
+        id: 'C', latam: [350, 520], global: [450, 650], mL: [35, 55], mG: [45, 70],
+        es: { title: 'Comunidad Pública + CRM Topics', desc: 'Supergrupo privado con 1 Topic por trader, ficha fijada, notas internas (! / #), botón bot/manual, respuestas anónimas y atribución de origen CSV.', spec: 'Topics CRM · First-touch CSV' },
+        en: { title: 'Public Community + Topics CRM', desc: 'Private supergroup with 1 Topic per trader, pinned profile card, internal notes (! / #), bot/manual toggle, anonymous replies & CSV attribution.', spec: 'Topics CRM · First-touch CSV' }
+      },
+      {
+        id: 'D', latam: [800, 1300], global: [950, 1500], mL: [100, 150], mG: [120, 180],
+        es: { title: 'Editor YouTube / Shorts + Autopublisher', desc: 'Pipeline automatizado de videos largos y Shorts sincronizado por webhook y YouTube Data API v3: comentarios educativos, RSS y cola 48h en Telegram con cuotas y botones rotativos.', spec: 'YouTube API v3 · RSS · 48h Queue' },
+        en: { title: 'YouTube / Shorts Pipeline + Autopublisher', desc: 'Automated long-form & Shorts editing workflow synced via webhook & YouTube Data API v3: compliant auto-comments, RSS tracking, and 48h Telegram queue with quotas & rotating CTAs.', spec: 'YouTube API v3 · RSS · 48h Queue' }
+      },
+      {
+        id: 'E', latam: [320, 480], global: [420, 650], mL: [25, 45], mG: [35, 55],
+        es: { title: 'Dashboard Web Terminal PocketOption', desc: 'Terminal oscura de solo lectura (SQLite ro): gráfico velas/área, feed S2S en vivo, embudo tipo order-book, móvil responsive y exportación CSV protegida.', spec: 'Solo lectura RO · Mobile responsive' },
+        en: { title: 'Live Web Terminal Dashboard', desc: 'Read-only dark terminal dashboard (SQLite ro): candles/area chart, real-time S2S feed, order-book funnel, responsive mobile cards & protected CSV export.', spec: 'Read-only RO · Mobile responsive' }
+      }
+    ];
+
+    const PLANS = [
+      {
+        key: 'starter', mods: ['A', 'B'], featured: false,
+        es: { name: 'Starter · VIP Directo', sub: 'Para IBs que envían tráfico directo al VIP', bullets: ['Verificación S2S Pocket Partners (cero capturas)', 'Invitaciones VIP de un solo uso (24h)', 'Seguimientos 2h / 24h / 72h', 'Despacho limpio de tus sesiones y avisos VIP'] },
+        en: { name: 'Starter · Direct VIP', sub: 'For IBs driving traffic straight to VIP', bullets: ['Pocket Partners S2S verification (no screenshots)', 'Single-use VIP invite links (24h)', 'Automated 2h / 24h / 72h follow-ups', 'Clean dispatch of your own VIP alerts & sessions'] }
+      },
+      {
+        key: 'growth', mods: ['A', 'B', 'C', 'E'], featured: true,
+        es: { name: 'Growth · Comunidad + Terminal', sub: 'El más elegido por equipos activos', bullets: ['Todo lo de Starter', 'Comunidad pública + embudo A/B', 'CRM con 1 Topic por trader + atribución CSV', 'Dashboard web oscuro estilo PocketOption'] },
+        en: { name: 'Growth · Community + Terminal', sub: 'Most chosen by active trading teams', bullets: ['Everything in Starter', 'Public community + A/B funnel', '1-Topic-per-trader CRM + CSV attribution', 'PocketOption-style dark web dashboard'] }
+      },
+      {
+        key: 'full', mods: ['A', 'B', 'C', 'D', 'E'], featured: false,
+        es: { name: 'Full Ecosystem · Completo', sub: 'De YouTube y Shorts hasta FTDs verificados', bullets: ['Todo lo de Growth', 'Pipeline automatizado YouTube + Shorts', 'YouTube API v3 + RSS + comentarios auto', 'Autopublicador inteligente 48h en Telegram'] },
+        en: { name: 'Full Ecosystem · End-to-End', sub: 'From YouTube & Shorts to verified FTDs', bullets: ['Everything in Growth', 'Automated YouTube + Shorts pipeline', 'YouTube API v3 + RSS + auto-comments', 'Smart 48h Telegram autopublisher'] }
+      }
+    ];
+
+    const FAQS = [
+      {
+        es: { q: '¿Por qué todo tiene 60% de descuento ahora mismo?', a: 'Es una tarifa especial de lanzamiento limitada a los primeros 5 cupos de implementación antes del 5 de enero. Nos permite validar casos reales y recoger feedback directo; una vez llenos los cupos, los precios vuelven a su tarifa regular.' },
+        en: { q: 'Why is everything 60% off right now?', a: 'This is a limited launch rate capped at the first 5 implementation slots before January 5. It helps us build additional real-world case studies; once those slots fill, pricing returns to regular rates.' }
+      },
+      {
+        es: { q: '¿Sirve si solo tengo un canal VIP de señales/sesiones propias sin grupo público?', a: 'Sí, al 100%. Puedes arrancar con el paquete Starter (A+B): embudo directo S2S hacia tu canal VIP + programación/formato de tus propios avisos y sesiones.' },
+        en: { q: 'Does it work if I only run a VIP channel without a public group?', a: 'Yes, 100%. Starter (A+B) is built exactly for that: direct S2S verification straight to your VIP channel plus clean scheduling/formatting of your own session alerts.' }
+      },
+      {
+        es: { q: '¿Quién es dueño del servidor, el token y la base de datos?', a: 'Tú, siempre. Cada instalación corre aislada en tu cuenta de Railway o VPS, con tu bot token y tu base SQLite persistente en /data. Cero acceso de terceros a tus leads.' },
+        en: { q: 'Who owns the server, bot token, and lead database?', a: 'You do, always. Every deployment runs isolated on your own Railway or VPS account, with your bot token and persistent SQLite volume at /data.' }
+      },
+      {
+        es: { q: '¿Venden un bot milagroso o promesas de señales ganadoras?', a: 'No. Vendemos exclusivamente software e infraestructura operativa para comunidades educativas de trading y afiliados de PocketOption / Pocket Partners. El criterio y control siempre son tuyos.' },
+        en: { q: 'Are you selling a miracle trading bot or guaranteed profits?', a: 'No. We strictly provide operational software and infrastructure for real trading education and PocketOption / Pocket Partners affiliate teams.' }
+      },
+      {
+        es: { q: '¿Cómo se paga y en cuánto tiempo queda listo?', a: '50% al iniciar el despliegue en tu servidor y 50% al completar las pruebas end-to-end (reg, FTD, link VIP, Topics, publicación y dashboard). Entrega típica: 5 a 14 días hábiles.' },
+        en: { q: 'How do payments and delivery work?', a: '50% upfront to start deploying on your server and 50% after end-to-end QA (reg, FTD, VIP link, Topics, scheduling & dashboard). Typical delivery: 5 to 14 business days.' }
+      }
+    ];
+
+    const CRM_DEMO = {
+      1: [
+        { c: 'msg-in', es: 'Ya me registré en PocketOption, mi Trader ID es 84912.', en: 'Registered on PocketOption, my Trader ID is 84912.' },
+        { c: 'msg-note', es: '! Nota interna: FTD confirmado por S2S · Origen: yt_vid04', en: '! Internal note: FTD confirmed via S2S · Source: yt_vid04' },
+        { c: 'msg-out', es: 'Verificado. Tu enlace único al canal VIP ya se entregó automáticamente.', en: 'Verified. Your single-use VIP invite link was delivered automatically.' }
+      ],
+      2: [
+        { c: 'msg-in', es: '¿Con cuánto entro a las sesiones educativas?', en: 'What is the minimum deposit to join the sessions?' },
+        { c: 'msg-note', es: '! Seguimiento automático pausado (modo humano)', en: '! Automated follow-up paused (human mode)' },
+        { c: 'msg-out', es: 'Con el mínimo de tu embudo ($10) el acceso se habilita solo.', en: 'Once your funnel minimum ($10) clears, access unlocks automatically.' }
+      ],
+      3: [
+        { c: 'msg-in', es: 'Necesito ayuda verificando mi cuenta antes de la sesión de hoy.', en: 'I need help verifying my account before today’s session.' },
+        { c: 'msg-out', es: 'Te ayudo por aquí mismo (mi cuenta personal nunca queda expuesta).', en: 'Happy to help right here (my personal account stays hidden).' }
+      ]
+    };
+
+    const COPY = {
+      es: {
+        promoText: 'Precio especial de lanzamiento · Solo 5 cupos de implementación con soporte 1:1', promoCta: 'Ver precios -60%',
+        navVideo: 'Demo', navGallery: 'Capturas', navMods: 'Módulos', navPlans: 'Precios -60%', navCta: 'Reservar -60%',
+        heroEyebrow: 'Mesa operativa · PocketOption & Pocket Partners',
+        heroH1: 'Escala tu canal VIP de trading sin capturas, fugas ni trabajo manual.',
+        heroLead: 'La infraestructura completa para IBs, salas de análisis y educadores de PocketOption: postbacks S2S en tiempo real, accesos VIP de un solo uso, despacho programado de tus sesiones, CRM con Topics, pipeline YouTube/Shorts y dashboard estilo terminal.',
+        heroOffer: '<strong>Edición lanzamiento:</strong> Starter desde <span class="mono" style="text-decoration:line-through;color:var(--text-faint)">$500</span> <strong class="mono" style="color:var(--ok)">$200 USD</strong> · Full Stack desde <span class="mono" style="text-decoration:line-through;color:var(--text-faint)">$1,970</span> <strong class="mono" style="color:var(--ok)">$788 USD</strong>',
+        heroBtn1: 'Ver demo real ahora', heroBtn2: 'Apartar cupo -60% en Telegram',
+        trust1: 'FTDs y redepósitos verificados por S2S', trust2: 'Solo canal VIP o comunidad + VIP', trust3: 'Servidor, bot y BD /data 100% tuyos', trust4: 'Pago protegido 50% inicio · 50% entrega',
+        tabTerm: 'Terminal S2S', tabVip: 'Canal VIP', tabCrm: 'CRM Topics', tabYt: 'YouTube → TG',
+        kpi1L: 'Postbacks', kpi1S: 'Sin duplicados', kpi2L: 'Link VIP', kpi2S: 'Expira en 24h', kpi3L: 'Persistencia', kpi3S: 'SQLite RO web',
+        chartTitle: 'Flujo de conversiones · Pocket Partners (demo)', chartCandles: 'Velas', chartArea: 'Área',
+        vipCard1T: 'Flujo directo a Canal VIP (sin grupo público)', vipCard1S: 'Conecta tráfico de TikTok, Ads o YouTube directo a tu canal privado',
+        vipMsg1: '📊 <strong>Sesión en vivo · 19:00 VET (OTC / Estructura)</strong><br/>Repasamos niveles, liquidez y gestión de riesgo en PocketOption. Máximo 3 entradas con criterio.',
+        vipMsg2: '✅ FTD confirmado por Pocket Partners S2S. Aquí tienes tu enlace único al canal VIP (expira en 24h).',
+        vipNote: 'Control total del trader: tú decides cada análisis, horario y aviso. El bot formatea, programa y mantiene el VIP limpio.',
+        vipR1: 'Programación exacta por zona horaria', vipR2: 'Revisión, edición y cola persistente',
+        yt1T: 'Video largo detectado (API v3 + RSS)', yt1S: 'Comentario educativo automático + alerta para fijar',
+        yt2T: 'Short vertical detectado', yt2S: 'Bloquea promo invasiva + alerta de "Video relacionado"',
+        yt3T: 'Cola inteligente 48h (canal público)', yt3S: 'Cuota visual diaria + botones rotativos YouTube / PocketOption',
+        yt4T: 'Publicación VIP sin botones', yt4S: 'Avisos y estrategias entregados limpios en horario',
+        vidK: 'Demo real en video', vidH2: 'Míralo corriendo por dentro antes de pagar un solo dólar.', vidSub: 'Video comercial real en español e inglés mostrando cómo el sistema conecta contenido, verificación S2S, canal VIP, CRM con Topics y métricas.',
+        ch1: 'Embudo S2S Pocket Partners', ch2: 'Canal VIP & Sesiones', ch3: 'CRM Topics & Atribución', ch4: 'YouTube → TG + Dashboard', vidCta: 'Quiero mi instalación -60%',
+        galK: 'Ecosistema visual', galH2: 'Tres motores integrados, una sola mesa de control para tu operación.', galSub: 'Haz clic en cualquier imagen para verla en pantalla completa o añade ese bloque directo a tu estimado con 60% de descuento.',
+        g1T: 'Embudo VIP + S2S + Dashboard', g1P: 'Valida registros, FTDs, redepósitos y retiros de Pocket Partners sin capturas y entrega accesos únicos.',
+        g2T: 'YouTube / Shorts → Telegram', g2P: 'Sincronización API v3 + RSS, detección largo vs. Short, comentarios educativos automáticos y cola de 48h.',
+        g3T: 'CRM Topics & Atribución', g3P: '1 Topic por trader con ficha fijada, notas internas, modo bot/manual y rastreo de qué video o anuncio convierte.',
+        galBtn: 'Ver paquete',
+        cmpK: 'Realidad del afiliado', cmpH2: 'Mientras revisas capturas a mano, otro IB se queda con tus FTDs.', cmpSub: 'Cada minuto de fricción entre un video, el DM y el primer depósito en PocketOption cuesta conversiones reales.',
+        beforeT: 'Operación tradicional', afterT: 'Con Traders Automatic',
+        b1: 'Pedir capturas de Trader ID y depósito por chat privado (fácil de falsificar y lento).', b2: 'Enviar un link VIP fijo que se comparte gratis fuera de tu comunidad.', b3: 'Perder traders que sí se registraron pero nadie volvió a contactar a las 2h / 24h / 72h.', b4: 'Cero visibilidad de qué video de YouTube, Short o anuncio genera depósitos y redepósitos.',
+        a1: 'Postbacks S2S oficiales de Pocket Partners (reg, FTD, redepósitos y retiros) deduplicados.', a2: 'Invitaciones VIP de un solo uso con expiración de 24h y alerta si alguien intenta reusarla.', a3: 'Seguimientos inteligentes en horario seguro que se pausan apenas responde un humano.', a4: 'Atribución first-touch por fuente, exportación CSV y dashboard oscuro en vivo estilo terminal.',
+        modsK: 'Arquitectura modular (-60%)', modsH2: 'Arma tu mesa operativa exacta (solo VIP o ecosistema completo).', modsSub: 'Todos los módulos incluyen el 60% de descuento de lanzamiento sobre el precio regular.',
+        procK: 'Implementación', procH2: 'Instalado y probado en tu propia cuenta en 3 pasos.',
+        s1T: 'Mapeo de tu operación', s1P: 'Definimos si operas solo canal VIP o comunidad + VIP, idioma(s), horarios de sesión, depósito mínimo y uso de YouTube/Shorts.',
+        s2T: 'Despliegue aislado', s2P: 'Instalamos todo en tu Railway o VPS con tu bot token, volumen /data persistente y postbacks S2S conectados a tu Pocket Partners.',
+        s3T: 'QA en vivo y entrega', s3P: 'Validamos contigo reg, FTD, link VIP único, Topics, cola de publicación y dashboard antes del segundo pago.',
+        planK: 'Oferta de lanzamiento · -60% OFF', planH2: 'Precios regulares tachados. Aprovecha el -60% antes del cierre.', planSub: 'Un solo setup sobre infraestructura 100% tuya. Mantenimiento mensual opcional.',
+        urgText: '⚡ <strong>Cupos limitados a tarifa -60%:</strong> solo <strong>5 instalaciones</strong> este ciclo para garantizar soporte directo 1:1 en cada despliegue.',
+        cfgT: 'Configurador a medida (-60% aplicado)', cfgSub: 'Activa los módulos (A–E) que usa tu equipo y mira al instante cuánto ahorras frente al precio regular.',
+        cfgNameL: 'Tu nombre, @canal de Telegram o YouTube', copyBtn: 'Copiar solicitud', sendBotBtn: 'Apartar en bot',
+        copied: '¡Solicitud -60% copiada! Pégalo en @Automatictraders_bot.',
+        addMod: 'Añadir (-60%)', addedMod: 'En tu estimado ✓', choosePlan: 'Elegir con -60% OFF',
+        faqH2: 'Preguntas frecuentes',
+        ctaH2: 'No dejes pasar la tarifa de lanzamiento.', ctaP: 'Abre @Automatictraders_bot ahora, recibe la demo en tu idioma y bloquea tu cupo de implementación antes de que volvamos a tarifa regular.',
+        ctaBtn: 'Bloquear cupo -60% en @Automatictraders_bot',
+        footNote: 'Traders Automatic — Infraestructura de software para educación real de trading y afiliados de PocketOption / Pocket Partners. Cero asesoría financiera, cero promesas de rentabilidad ni bots milagrosos.',
+        emptySel: 'Elige al menos 1 módulo'
+      },
+      en: {
+        promoText: 'Launch special pricing · Only 5 implementation slots with 1:1 setup support', promoCta: 'See -60% pricing',
+        navVideo: 'Demo', navGallery: 'Screenshots', navMods: 'Modules', navPlans: 'Pricing -60%', navCta: 'Claim -60%',
+        heroEyebrow: 'Trading Ops Desk · PocketOption & Pocket Partners',
+        heroH1: 'Scale your VIP trading channel without screenshots, leaks, or manual chaos.',
+        heroLead: 'Complete infrastructure for PocketOption IBs, live session rooms, and educators: real-time S2S postbacks, single-use VIP links, clean scheduled alerts, Topics CRM, YouTube/Shorts automation, and a dark terminal dashboard.',
+        heroOffer: '<strong>Launch edition:</strong> Starter from <span class="mono" style="text-decoration:line-through;color:var(--text-faint)">$720</span> <strong class="mono" style="color:var(--ok)">$288 USD</strong> · Full Stack from <span class="mono" style="text-decoration:line-through;color:var(--text-faint)">$2,540</span> <strong class="mono" style="color:var(--ok)">$1,016 USD</strong>',
+        heroBtn1: 'Watch real demo now', heroBtn2: 'Claim -60% slot on Telegram',
+        trust1: 'FTDs & re-deposits verified via S2S', trust2: 'VIP-only or full public + VIP', trust3: 'Server, bot & /data DB 100% yours', trust4: 'Protected 50% start · 50% QA delivery',
+        tabTerm: 'S2S Terminal', tabVip: 'VIP Channel', tabCrm: 'Topics CRM', tabYt: 'YouTube → TG',
+        kpi1L: 'Postbacks', kpi1S: 'Deduplicated', kpi2L: 'VIP Link', kpi2S: '24h expiry', kpi3L: 'Persistence', kpi3S: 'SQLite RO web',
+        chartTitle: 'Conversion flow · Pocket Partners (demo)', chartCandles: 'Candles', chartArea: 'Area',
+        vipCard1T: 'Direct-to-VIP flow (no public group)', vipCard1S: 'Route TikTok, Ads or YouTube traffic straight into your private channel',
+        vipMsg1: '📊 <strong>Live session · 19:00 VET (Structure / Risk)</strong><br/>Reviewing key levels, liquidity, and disciplined risk on PocketOption.',
+        vipMsg2: '✅ FTD confirmed by Pocket Partners S2S. Your single-use VIP link (valid 24h) has been delivered.',
+        vipNote: 'Full trader control: you decide every update, session, and alert. The bot formats, schedules, and keeps VIP clean.',
+        vipR1: 'Exact timezone scheduling', vipR2: 'Edit, reorder & persistent queue',
+        yt1T: 'Long-form video detected (API v3 + RSS)', yt1S: 'Compliant auto-comment + pin reminder',
+        yt2T: 'Vertical Short detected', yt2S: 'Blocks promo spam + "Related video" alert',
+        yt3T: 'Smart 48h queue (public channel)', yt3S: 'Daily visual quota + rotating YouTube / PocketOption CTAs',
+        yt4T: 'Zero-button VIP posting', yt4S: 'Clean scheduled updates inside VIP',
+        vidK: 'Real video demo', vidH2: 'See it running live before spending a single dollar.', vidSub: 'Real English & Spanish walkthrough showing content sync, S2S verification, VIP dispatch, Topics CRM, and analytics.',
+        ch1: 'Pocket Partners S2S Funnel', ch2: 'VIP Channel & Sessions', ch3: 'Topics CRM & Attribution', ch4: 'YouTube → TG + Dashboard', vidCta: 'Claim -60% setup',
+        galK: 'Visual ecosystem', galH2: 'Three integrated engines, one command desk for your operation.', galSub: 'Click any image to inspect full-size or add that block directly to your 60%-off estimate.',
+        g1T: 'VIP Funnel + S2S + Dashboard', g1P: 'Verifies Pocket Partners regs, FTDs, re-deposits & withdrawals with zero screenshots and single-use invites.',
+        g2T: 'YouTube / Shorts → Telegram', g2P: 'API v3 + RSS sync, long vs. Short detection, compliant auto-comments & 48h Telegram queue.',
+        g3T: 'Topics CRM & Attribution', g3P: '1 Topic per trader with pinned card, internal notes, bot/manual mode & video/ad attribution.',
+        galBtn: 'See bundle',
+        cmpK: 'Affiliate reality', cmpH2: 'While you check screenshots manually, another IB wins your FTDs.', cmpSub: 'Every minute of friction between a video, DM, and first deposit on PocketOption costs real conversions.',
+        beforeT: 'Manual operation', afterT: 'With Traders Automatic',
+        b1: 'Asking for Trader ID & deposit screenshots in DMs (slow and easy to fake).', b2: 'Sharing one static VIP link that leaks outside your community.', b3: 'Losing traders who registered but never got followed up at 2h / 24h / 72h.', b4: 'Zero clarity on which YouTube video, Short, or ad brings real FTDs and re-deposits.',
+        a1: 'Official Pocket Partners S2S postbacks (reg, FTD, re-deposits, withdrawals) deduplicated.', a2: 'Single-use, 24h expiring VIP invite links with reuse alerts.', a3: 'Quiet-hours smart follow-ups that pause the instant a human replies.', a4: 'First-touch source attribution, CSV exports & live dark terminal dashboard.',
+        modsK: 'Modular architecture (-60%)', modsH2: 'Build your exact ops desk (VIP-only or full ecosystem).', modsSub: 'Every module includes the 60% launch discount off regular pricing.',
+        procK: 'Implementation', procH2: 'Deployed and tested on your own account in 3 steps.',
+        s1T: 'Workflow mapping', s1P: 'We align on VIP-only vs. public+VIP, language(s), session hours, min deposit & YouTube/Shorts usage.',
+        s2T: 'Isolated deployment', s2P: 'Installed on your own Railway or VPS with your bot token, persistent /data volume & Pocket Partners S2S postbacks.',
+        s3T: 'Live QA & handoff', s3P: 'We test reg, FTD, single-use VIP link, Topics, scheduling & dashboard with you before final payment.',
+        planK: 'Launch offer · -60% OFF', planH2: 'Regular rates crossed out. Lock in -60% before launch closes.', planSub: 'One-time setup on infrastructure you own 100%. Monthly maintenance optional.',
+        urgText: '⚡ <strong>Limited -60% slots:</strong> only <strong>5 deployments</strong> this cycle to guarantee direct 1:1 setup support.',
+        cfgT: 'Custom configurator (-60% applied)', cfgSub: 'Toggle modules (A–E) to see live pricing and exact savings off regular rates.',
+        cfgNameL: 'Your name, Telegram @channel or YouTube', copyBtn: 'Copy request', sendBotBtn: 'Claim in bot',
+        copied: '-60% request copied! Paste it into @Automatictraders_bot.',
+        addMod: 'Add (-60%)', addedMod: 'Selected ✓', choosePlan: 'Claim -60% OFF',
+        faqH2: 'Frequently asked questions',
+        ctaH2: 'Lock in the launch rate before it resets.', ctaP: 'Open @Automatictraders_bot now, watch the real demo in your language, and reserve your implementation slot.',
+        ctaBtn: 'Lock -60% slot on @Automatictraders_bot',
+        footNote: 'Traders Automatic — Operational software & infrastructure for real trading education and PocketOption / Pocket Partners affiliates. No financial advice, profit guarantees, or miracle bots.',
+        emptySel: 'Select at least 1 module'
+      }
+    };
+
+    const state = { lang: 'es', market: 'latam', selected: new Set(['A', 'B']), chart: 'candles', topic: '1', vidLang: 'es' };
+
+    const CANDLES = [
+      [22, 34, 18, 38], [34, 29, 26, 40], [29, 44, 27, 49], [44, 41, 36, 48],
+      [41, 56, 39, 60], [56, 51, 47, 61], [51, 66, 49, 71], [66, 62, 58, 70],
+      [62, 74, 59, 79], [74, 70, 66, 78], [70, 84, 67, 89], [84, 92, 81, 96]
+    ];
+
+    function updateCountdown() {
+      const diff = Math.max(0, DEADLINE - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const txt = diff > 0
+        ? `${String(d).padStart(2,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`
+        : (state.lang === 'es' ? 'ÚLTIMAS HORAS' : 'FINAL HOURS');
+      document.getElementById('promo-countdown').textContent = txt;
+      document.getElementById('urg-timer').textContent = txt;
+    }
+
+    function setVideoLang(vl) {
+      state.vidLang = vl;
+      const player = document.getElementById('demo-player');
+      const src = vl === 'en' ? 'media/demo-en.mp4' : 'media/demo-es.mp4';
+      const label = vl === 'en' ? 'Commercial Demo — English' : 'Demo Comercial — Español';
+      document.getElementById('vid-label').textContent = label;
+      document.getElementById('vid-es').classList.toggle('active', vl === 'es');
+      document.getElementById('vid-en').classList.toggle('active', vl === 'en');
+      if (!player.currentSrc.endsWith(src)) {
+        const wasPlaying = !player.paused;
+        player.innerHTML = `<source src="${src}" type="video/mp4" />`;
+        player.load();
+        if (wasPlaying) player.play().catch(() => {});
+      }
+    }
+
+    function drawChart() {
+      const svg = document.getElementById('demo-svg');
+      const w = 460, h = 112;
+      const y = (v) => h - 10 - (v / 105) * (h - 20);
+      let out = `<line x1="0" y1="${y(30)}" x2="${w}" y2="${y(30)}" stroke="var(--border)" stroke-dasharray="3 4"/>`;
+      out += `<line x1="0" y1="${y(65)}" x2="${w}" y2="${y(65)}" stroke="var(--border)" stroke-dasharray="3 4"/>`;
+      if (state.chart === 'candles') {
+        const step = (w - 32) / CANDLES.length;
+        CANDLES.forEach(([o, c, l, hi], i) => {
+          const cx = 16 + i * step + step / 2;
+          const col = c >= o ? 'var(--ok)' : 'var(--accent)';
+          const top = y(Math.max(o, c));
+          const bh = Math.max(4, y(Math.min(o, c)) - top);
+          out += `<line x1="${cx}" y1="${y(hi)}" x2="${cx}" y2="${y(l)}" stroke="${col}" stroke-width="1.6"/>`;
+          out += `<rect x="${cx - 7}" y="${top}" width="14" height="${bh}" rx="2.5" fill="${col}" opacity="0.93"/>`;
+        });
+      } else {
+        const step = (w - 28) / (CANDLES.length - 1);
+        const pts = CANDLES.map((d, i) => [14 + i * step, y(d[1])]);
+        const line = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+        const area = `${line} L ${pts[pts.length - 1][0].toFixed(1)} ${h - 6} L ${pts[0][0].toFixed(1)} ${h - 6} Z`;
+        out += `<path d="${area}" fill="var(--accent-soft)" /><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`;
+        const last = pts[pts.length - 1];
+        out += `<circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="var(--ok)" />`;
+      }
+      svg.innerHTML = out;
+    }
+
+    function calc(ids) {
+      let rMin = 0, rMax = 0, rmMin = 0, rmMax = 0;
+      for (const m of MODS) {
+        if (!ids.includes(m.id)) continue;
+        const sp = state.market === 'global' ? m.global : m.latam;
+        const mp = state.market === 'global' ? m.mG : m.mL;
+        rMin += sp[0]; rMax += sp[1];
+        rmMin += mp[0]; rmMax += mp[1];
+      }
+      const nMin = Math.round(rMin * KEEP);
+      const nMax = Math.round(rMax * KEEP);
+      const nmMin = Math.round(rmMin * KEEP);
+      const nmMax = Math.round(rmMax * KEEP);
+      return { rMin, rMax, nMin, nMax, rmMin, rmMax, nmMin, nmMax, saveMax: rMax - nMax };
+    }
+
+    function renderCrm() {
+      const box = document.getElementById('crm-thread');
+      box.innerHTML = (CRM_DEMO[state.topic] || CRM_DEMO[1]).map(m => `<div class="msg ${m.c}">${m[state.lang]}</div>`).join('');
+    }
+
+    function renderModules() {
+      const wrap = document.getElementById('mod-cards');
+      const t = COPY[state.lang];
+      wrap.innerHTML = MODS.map((m, idx) => {
+        const d = m[state.lang];
+        const sp = state.market === 'global' ? m.global : m.latam;
+        const on = state.selected.has(m.id);
+        return `
+          <article class="mod-item ${idx === 4 ? 'wide' : ''}">
+            <div>
+              <span class="mod-code">${state.lang === 'es' ? 'MÓDULO' : 'MODULE'} ${m.id} · ${d.spec}</span>
+              <h3>${d.title}</h3>
+              <p>${d.desc}</p>
+            </div>
+            <div class="mod-meta">
+              <div class="price-inline">
+                <span class="strike">$${sp[0]}–$${sp[1]}</span>
+                <span class="now-price">$${Math.round(sp[0]*KEEP)}–$${Math.round(sp[1]*KEEP)}</span>
+              </div>
+              <button type="button" class="btn btn-sm ${on ? 'btn-primary' : 'btn-secondary'}" data-toggle-mod="${m.id}">
+                ${on ? t.addedMod : t.addMod}
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+      wrap.querySelectorAll('[data-toggle-mod]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-mod');
+          if (state.selected.has(id)) state.selected.delete(id);
+          else state.selected.add(id);
+          renderModules();
+          renderCfg();
+        });
+      });
+    }
+
+    function renderPlans() {
+      const wrap = document.getElementById('plan-cards');
+      const t = COPY[state.lang];
+      const chk = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+      wrap.innerHTML = PLANS.map(p => {
+        const d = p[state.lang];
+        const c = calc(p.mods);
+        return `
+          <div class="plan ${p.featured ? 'featured' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <div class="plan-name">${d.name}</div>
+              <span class="pill pill-ok">-60% OFF</span>
+            </div>
+            <div class="plan-sub">${d.sub}</div>
+            <div>
+              <div class="plan-old">${state.lang === 'es' ? 'Regular' : 'Regular'}: $${c.rMin.toLocaleString()}–$${c.rMax.toLocaleString()}</div>
+              <div class="plan-price tabular">$${c.nMin.toLocaleString()}–$${c.nMax.toLocaleString()}</div>
+              <div class="plan-save tabular">${state.lang === 'es' ? 'Ahorras hasta' : 'Save up to'} $${c.saveMax.toLocaleString()} USD</div>
+            </div>
+            <div class="plan-sub mono">${state.lang === 'es' ? 'Mant. opc.' : 'Opt. maint.'}: <span class="strike">$${c.rmMin}–$${c.rmMax}</span> → $${c.nmMin}–$${c.nmMax}/${state.lang === 'es' ? 'mes' : 'mo'}</div>
+            <ul>${d.bullets.map(b => `<li>${chk}<span>${b}</span></li>`).join('')}</ul>
+            <button type="button" class="btn ${p.featured ? 'btn-primary' : 'btn-blue'} btn-sm" data-plan-mods="${p.mods.join(',')}">${t.choosePlan}</button>
+          </div>`;
+      }).join('');
+      wrap.querySelectorAll('[data-plan-mods]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selected = new Set(btn.getAttribute('data-plan-mods').split(','));
+          renderModules();
+          renderCfg();
+          document.getElementById('configurador').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    }
+
+    function renderCfg() {
+      const t = COPY[state.lang];
+      const chips = document.getElementById('cfg-chips');
+      chips.innerHTML = MODS.map(m => {
+        const on = state.selected.has(m.id);
+        return `<button type="button" class="cfg-chip ${on ? 'on' : ''}" data-chip="${m.id}">${on ? '✓' : '+'} ${m.id} · ${m[state.lang].title.split(' ').slice(0, 3).join(' ')}</button>`;
+      }).join('');
+      chips.querySelectorAll('[data-chip]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-chip');
+          if (state.selected.has(id)) state.selected.delete(id);
+          else state.selected.add(id);
+          renderModules();
+          renderCfg();
+        });
+      });
+
+      const ids = Array.from(state.selected).sort();
+      const qName = document.getElementById('q-name');
+      const qOld = document.getElementById('q-old');
+      const qSetup = document.getElementById('q-setup');
+      const qSave = document.getElementById('q-save');
+      const qMonthly = document.getElementById('q-monthly');
+      const qBrief = document.getElementById('q-brief');
+
+      if (!ids.length) {
+        qName.textContent = t.emptySel;
+        qOld.textContent = '—';
+        qSetup.textContent = '$0 USD';
+        qSave.textContent = '';
+        qMonthly.textContent = '—';
+        qBrief.textContent = t.emptySel;
+        return;
+      }
+      const c = calc(ids);
+      const k = ids.join('');
+      if (k === 'AB') qName.textContent = state.lang === 'es' ? 'Starter · VIP Directo' : 'Starter · Direct VIP';
+      else if (k === 'ABCE') qName.textContent = state.lang === 'es' ? 'Growth · Comunidad + Terminal' : 'Growth · Community + Terminal';
+      else if (k === 'ABCDE') qName.textContent = state.lang === 'es' ? 'Full Ecosystem · Completo' : 'Full Ecosystem · End-to-End';
+      else if (k === 'D') qName.textContent = state.lang === 'es' ? 'Add-on · Motor YouTube + TG' : 'Add-on · YT + TG Engine';
+      else qName.textContent = (state.lang === 'es' ? 'Combo a medida · ' : 'Custom combo · ') + ids.join('+');
+
+      qOld.textContent = `Regular: $${c.rMin.toLocaleString()} – $${c.rMax.toLocaleString()} USD`;
+      qSetup.textContent = `$${c.nMin.toLocaleString()} – $${c.nMax.toLocaleString()} USD`;
+      qSave.textContent = `${state.lang === 'es' ? 'Ahorras hasta' : 'Save up to'} $${c.saveMax.toLocaleString()} USD`;
+      qMonthly.textContent = state.lang === 'es'
+        ? `Mant. opc.: $${c.nmMin} – $${c.nmMax}/mes (regular $${c.rmMin}–$${c.rmMax}) · 50%/50%`
+        : `Opt. maint.: $${c.nmMin} – $${c.nmMax}/mo (regular $${c.rmMin}–$${c.rmMax}) · 50%/50%`;
+
+      const handle = (document.getElementById('lead-name').value || '').trim() || (state.lang === 'es' ? '(pendiente)' : '(pending)');
+      qBrief.textContent = state.lang === 'es'
+        ? `Hola (@Automatictraders_bot), quiero apartar cupo [-60% LANZAMIENTO]:\n• Canal: ${handle}\n• Mercado: ${state.market === 'global' ? 'Global (EN)' : 'LATAM (ES)'}\n• Módulos: ${ids.join(', ')} (${qName.textContent})\n• Precio -60%: $${c.nMin.toLocaleString()}–$${c.nMax.toLocaleString()} USD (regular $${c.rMin.toLocaleString()}–$${c.rMax.toLocaleString()})`
+        : `Hi (@Automatictraders_bot), I want to claim a slot [-60% LAUNCH]:\n• Channel: ${handle}\n• Market: ${state.market === 'global' ? 'Global (EN)' : 'LATAM (ES)'}\n• Modules: ${ids.join(', ')} (${qName.textContent})\n• -60% Price: $${c.nMin.toLocaleString()}–$${c.nMax.toLocaleString()} USD (regular $${c.rMin.toLocaleString()}–$${c.rMax.toLocaleString()})`;
+    }
+
+    function renderFaq() {
+      const wrap = document.getElementById('faq-list');
+      wrap.innerHTML = FAQS.map((f, i) => `
+        <div class="faq-item ${i === 0 ? 'open' : ''}">
+          <button type="button" class="faq-q"><span>${f[state.lang].q}</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">${f[state.lang].a}</div>
+        </div>`).join('');
+      wrap.querySelectorAll('.faq-q').forEach(btn => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
+    }
+
+    function applyAll() {
+      const t = COPY[state.lang];
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k] !== undefined) el.innerHTML = t[k];
+      });
+      document.getElementById('lang-es').classList.toggle('active', state.lang === 'es');
+      document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
+      document.getElementById('mkt-latam').classList.toggle('active', state.market === 'latam');
+      document.getElementById('mkt-global').classList.toggle('active', state.market === 'global');
+      setVideoLang(state.lang);
+      drawChart();
+      renderCrm();
+      renderModules();
+      renderPlans();
+      renderCfg();
+      renderFaq();
+      updateCountdown();
+    }
+
+    // Wire events
+    document.querySelectorAll('.stage-tab').forEach(tab => tab.addEventListener('click', () => {
+      document.querySelectorAll('.stage-tab,.stage-panel').forEach(x => x.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.getAttribute('data-tab')).classList.add('active');
+    }));
+    document.getElementById('chart-candles').addEventListener('click', () => {
+      state.chart = 'candles';
+      document.getElementById('chart-candles').classList.add('active');
+      document.getElementById('chart-area').classList.remove('active');
+      drawChart();
+    });
+    document.getElementById('chart-area').addEventListener('click', () => {
+      state.chart = 'area';
+      document.getElementById('chart-area').classList.add('active');
+      document.getElementById('chart-candles').classList.remove('active');
+      drawChart();
+    });
+    document.querySelectorAll('.topic-item').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.topic-item').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      state.topic = btn.getAttribute('data-topic');
+      renderCrm();
+    }));
+    document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'growth') state.selected = new Set(['A', 'B', 'C', 'E']);
+      else if (p === 'full') state.selected = new Set(['A', 'B', 'C', 'D', 'E']);
+      renderModules();
+      renderCfg();
+      document.getElementById('planes').scrollIntoView({ behavior: 'smooth' });
+    }));
+    document.getElementById('vid-es').addEventListener('click', () => setVideoLang('es'));
+    document.getElementById('vid-en').addEventListener('click', () => setVideoLang('en'));
+    document.getElementById('lang-es').addEventListener('click', () => { state.lang = 'es'; state.market = 'latam'; applyAll(); });
+    document.getElementById('lang-en').addEventListener('click', () => { state.lang = 'en'; state.market = 'global'; applyAll(); });
+    document.getElementById('mkt-latam').addEventListener('click', () => { state.market = 'latam'; applyAll(); });
+    document.getElementById('mkt-global').addEventListener('click', () => { state.market = 'global'; applyAll(); });
+    document.getElementById('lead-name').addEventListener('input', renderCfg);
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      drawChart();
+    });
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const txt = document.getElementById('q-brief').textContent;
+      try { await navigator.clipboard.writeText(txt); } catch {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      const ok = document.getElementById('copy-ok');
+      ok.textContent = COPY[state.lang].copied;
+      setTimeout(() => { ok.textContent = ''; }, 3200);
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    document.querySelectorAll('[data-zoom]').forEach(btn => btn.addEventListener('click', () => {
+      lbImg.src = btn.getAttribute('data-zoom');
+      lb.classList.add('open');
+    }));
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    applyAll();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
